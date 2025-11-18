@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado de la Receta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>{{ receta.title }}</h1>
+        <div class="row">
+            <div class="col-md-6">
+                <img src="{{ receta.image }}" alt="{{ receta.title }}" class="img-fluid">
+            </div>
+            <div class="col-md-6">
+                <h3>Resumen:</h3>
+                <p>{{ receta.summary | safe }}</p>
+                <h4>Información Nutricional:</h4>
+                <ul>
+                    <li><strong>Calorías:</strong> {{ receta.calories }}</li>
+                    <li><strong>Carbohidratos:</strong> {{ receta.carbs }} g</li>
+                    <li><strong>Proteína:</strong> {{ receta.protein }} g</li>
+                    <li><strong>Grasas:</strong> {{ receta.fat }} g</li>
+                </ul>
+            </div>
+        </div>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Volver</a>
+    </div>
+</body>
+</html>
